@@ -36,6 +36,33 @@ namespace Pustok.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Authors", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("11111111-1111-1111-1111-111111111111"),
+                            Name = "Jorge Luis Borges"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222222"),
+                            Name = "Robert A. Heinlein"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-333333333333"),
+                            Name = "Robert Silverberg"
+                        },
+                        new
+                        {
+                            Id = new Guid("44444444-4444-4444-4444-444444444444"),
+                            Name = "Neal Stephenson"
+                        },
+                        new
+                        {
+                            Id = new Guid("55555555-5555-5555-5555-555555555555"),
+                            Name = "Neil Gaiman"
+                        });
                 });
 
             modelBuilder.Entity("Pustok.Models.Book", b =>
@@ -97,6 +124,158 @@ namespace Pustok.Migrations
                         .IsUnique();
 
                     b.ToTable("Books", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("11111111-bbbb-bbbb-bbbb-111111111111"),
+                            AuthorId = new Guid("11111111-1111-1111-1111-111111111111"),
+                            Code = "FICTION-product-1",
+                            Description = "A fiction book from Open Library: Ficciones.",
+                            DiscountPercent = 10m,
+                            HoverImageUrl = "/image/products/product-details-1.jpg",
+                            InFeatured = true,
+                            InStock = true,
+                            IsNew = false,
+                            MainImageUrl = "/image/products/product-1.jpg",
+                            Name = "Ficciones",
+                            Price = 18.99m
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-bbbb-bbbb-bbbb-222222222222"),
+                            AuthorId = new Guid("22222222-2222-2222-2222-222222222222"),
+                            Code = "FICTION-product-2",
+                            Description = "A fiction book from Open Library: Great Sf Heinlein Bxs.",
+                            DiscountPercent = 10m,
+                            HoverImageUrl = "/image/products/product-details-2.jpg",
+                            InFeatured = false,
+                            InStock = true,
+                            IsNew = false,
+                            MainImageUrl = "/image/products/product-2.jpg",
+                            Name = "Great Sf Heinlein Bxs",
+                            Price = 22.50m
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-bbbb-bbbb-bbbb-333333333333"),
+                            AuthorId = new Guid("33333333-3333-3333-3333-333333333333"),
+                            Code = "FICTION-product-3",
+                            Description = "A fiction book from Open Library: The Science Fiction Hall of Fame - Volume One.",
+                            DiscountPercent = 10m,
+                            HoverImageUrl = "/image/products/product-details-3.jpg",
+                            InFeatured = true,
+                            InStock = true,
+                            IsNew = false,
+                            MainImageUrl = "/image/products/product-3.jpg",
+                            Name = "The Science Fiction Hall of Fame - Volume One",
+                            Price = 24.99m
+                        },
+                        new
+                        {
+                            Id = new Guid("44444444-bbbb-bbbb-bbbb-444444444444"),
+                            AuthorId = new Guid("44444444-4444-4444-4444-444444444444"),
+                            Code = "FICTION-product-4",
+                            Description = "A fiction book from Open Library: Cryptonomicon.",
+                            DiscountPercent = 10m,
+                            HoverImageUrl = "/image/products/product-details-4.jpg",
+                            InFeatured = false,
+                            InStock = true,
+                            IsNew = false,
+                            MainImageUrl = "/image/products/product-4.jpg",
+                            Name = "Cryptonomicon",
+                            Price = 29.99m
+                        },
+                        new
+                        {
+                            Id = new Guid("55555555-bbbb-bbbb-bbbb-555555555555"),
+                            AuthorId = new Guid("55555555-5555-5555-5555-555555555555"),
+                            Code = "FICTION-product-5",
+                            Description = "A fiction book from Open Library: Smoke and Mirrors.",
+                            DiscountPercent = 10m,
+                            HoverImageUrl = "/image/products/product-details-5.jpg",
+                            InFeatured = true,
+                            InStock = true,
+                            IsNew = false,
+                            MainImageUrl = "/image/products/product-5.jpg",
+                            Name = "Smoke and Mirrors",
+                            Price = 16.99m
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-bbbb-bbbb-bbbb-666666666666"),
+                            AuthorId = new Guid("55555555-5555-5555-5555-555555555555"),
+                            Code = "FICTION-product-6",
+                            Description = "A fiction book from Open Library: Wild Seed.",
+                            DiscountPercent = 10m,
+                            HoverImageUrl = "/image/products/product-details-1.jpg",
+                            InFeatured = false,
+                            InStock = true,
+                            IsNew = false,
+                            MainImageUrl = "/image/products/product-6.jpg",
+                            Name = "Wild Seed",
+                            Price = 19.99m
+                        },
+                        new
+                        {
+                            Id = new Guid("77777777-bbbb-bbbb-bbbb-777777777777"),
+                            AuthorId = new Guid("55555555-5555-5555-5555-555555555555"),
+                            Code = "FICTION-product-7",
+                            Description = "A fiction book from Open Library: Trigger Warning.",
+                            DiscountPercent = 10m,
+                            HoverImageUrl = "/image/products/product-details-2.jpg",
+                            InFeatured = false,
+                            InStock = true,
+                            IsNew = true,
+                            MainImageUrl = "/image/products/product-7.jpg",
+                            Name = "Trigger Warning",
+                            Price = 17.50m
+                        },
+                        new
+                        {
+                            Id = new Guid("88888888-bbbb-bbbb-bbbb-888888888888"),
+                            AuthorId = new Guid("33333333-3333-3333-3333-333333333333"),
+                            Code = "FICTION-product-8",
+                            Description = "A fiction book from Open Library: An Introduction to Fiction.",
+                            DiscountPercent = 10m,
+                            HoverImageUrl = "/image/products/product-details-3.jpg",
+                            InFeatured = false,
+                            InStock = true,
+                            IsNew = false,
+                            MainImageUrl = "/image/products/product-8.jpg",
+                            Name = "An Introduction to Fiction",
+                            Price = 21.99m
+                        },
+                        new
+                        {
+                            Id = new Guid("99999999-bbbb-bbbb-bbbb-999999999999"),
+                            AuthorId = new Guid("33333333-3333-3333-3333-333333333333"),
+                            Code = "FICTION-product-9",
+                            Description = "A fiction book from Open Library: Hothouse.",
+                            DiscountPercent = 10m,
+                            HoverImageUrl = "/image/products/product-details-4.jpg",
+                            InFeatured = false,
+                            InStock = true,
+                            IsNew = false,
+                            MainImageUrl = "/image/products/product-9.jpg",
+                            Name = "Hothouse",
+                            Price = 15.99m
+                        },
+                        new
+                        {
+                            Id = new Guid("aaaaaaaa-bbbb-bbbb-bbbb-aaaaaaaaaaaa"),
+                            AuthorId = new Guid("33333333-3333-3333-3333-333333333333"),
+                            Code = "FICTION-product-10",
+                            Description = "A fiction book from Open Library: Writing Fiction.",
+                            DiscountPercent = 10m,
+                            HoverImageUrl = "/image/products/product-details-5.jpg",
+                            InFeatured = false,
+                            InStock = true,
+                            IsNew = true,
+                            MainImageUrl = "/image/products/product-10.jpg",
+                            Name = "Writing Fiction",
+                            Price = 27.99m
+                        });
                 });
 
             modelBuilder.Entity("Pustok.Models.BookImage", b =>
@@ -119,6 +298,158 @@ namespace Pustok.Migrations
                         .IsUnique();
 
                     b.ToTable("BookImages", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("20000000-eeee-eeee-eeee-000000000001"),
+                            BookId = new Guid("11111111-bbbb-bbbb-bbbb-111111111111"),
+                            ImageId = new Guid("11111111-cccc-cccc-cccc-111111111111")
+                        },
+                        new
+                        {
+                            Id = new Guid("20000000-eeee-eeee-eeee-000000000002"),
+                            BookId = new Guid("22222222-bbbb-bbbb-bbbb-222222222222"),
+                            ImageId = new Guid("22222222-cccc-cccc-cccc-222222222222")
+                        },
+                        new
+                        {
+                            Id = new Guid("20000000-eeee-eeee-eeee-000000000003"),
+                            BookId = new Guid("33333333-bbbb-bbbb-bbbb-333333333333"),
+                            ImageId = new Guid("33333333-cccc-cccc-cccc-333333333333")
+                        },
+                        new
+                        {
+                            Id = new Guid("20000000-eeee-eeee-eeee-000000000004"),
+                            BookId = new Guid("44444444-bbbb-bbbb-bbbb-444444444444"),
+                            ImageId = new Guid("44444444-cccc-cccc-cccc-444444444444")
+                        },
+                        new
+                        {
+                            Id = new Guid("20000000-eeee-eeee-eeee-000000000005"),
+                            BookId = new Guid("55555555-bbbb-bbbb-bbbb-555555555555"),
+                            ImageId = new Guid("55555555-cccc-cccc-cccc-555555555555")
+                        },
+                        new
+                        {
+                            Id = new Guid("20000000-eeee-eeee-eeee-000000000006"),
+                            BookId = new Guid("66666666-bbbb-bbbb-bbbb-666666666666"),
+                            ImageId = new Guid("66666666-cccc-cccc-cccc-666666666666")
+                        },
+                        new
+                        {
+                            Id = new Guid("20000000-eeee-eeee-eeee-000000000007"),
+                            BookId = new Guid("77777777-bbbb-bbbb-bbbb-777777777777"),
+                            ImageId = new Guid("77777777-cccc-cccc-cccc-777777777777")
+                        },
+                        new
+                        {
+                            Id = new Guid("20000000-eeee-eeee-eeee-000000000008"),
+                            BookId = new Guid("88888888-bbbb-bbbb-bbbb-888888888888"),
+                            ImageId = new Guid("88888888-cccc-cccc-cccc-888888888888")
+                        },
+                        new
+                        {
+                            Id = new Guid("20000000-eeee-eeee-eeee-000000000009"),
+                            BookId = new Guid("99999999-bbbb-bbbb-bbbb-999999999999"),
+                            ImageId = new Guid("99999999-cccc-cccc-cccc-999999999999")
+                        },
+                        new
+                        {
+                            Id = new Guid("20000000-eeee-eeee-eeee-000000000010"),
+                            BookId = new Guid("aaaaaaaa-bbbb-bbbb-bbbb-aaaaaaaaaaaa"),
+                            ImageId = new Guid("aaaaaaaa-cccc-cccc-cccc-aaaaaaaaaaaa")
+                        },
+                        new
+                        {
+                            Id = new Guid("20000000-eeee-eeee-eeee-000000000011"),
+                            BookId = new Guid("11111111-bbbb-bbbb-bbbb-111111111111"),
+                            ImageId = new Guid("bbbbbbbb-cccc-cccc-cccc-bbbbbbbbbbbb")
+                        },
+                        new
+                        {
+                            Id = new Guid("20000000-eeee-eeee-eeee-000000000012"),
+                            BookId = new Guid("22222222-bbbb-bbbb-bbbb-222222222222"),
+                            ImageId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccccc")
+                        },
+                        new
+                        {
+                            Id = new Guid("20000000-eeee-eeee-eeee-000000000013"),
+                            BookId = new Guid("33333333-bbbb-bbbb-bbbb-333333333333"),
+                            ImageId = new Guid("dddddddd-cccc-cccc-cccc-dddddddddddd")
+                        },
+                        new
+                        {
+                            Id = new Guid("20000000-eeee-eeee-eeee-000000000014"),
+                            BookId = new Guid("44444444-bbbb-bbbb-bbbb-444444444444"),
+                            ImageId = new Guid("eeeeeeee-cccc-cccc-cccc-eeeeeeeeeeee")
+                        },
+                        new
+                        {
+                            Id = new Guid("20000000-eeee-eeee-eeee-000000000015"),
+                            BookId = new Guid("55555555-bbbb-bbbb-bbbb-555555555555"),
+                            ImageId = new Guid("ffffffff-cccc-cccc-cccc-ffffffffffff")
+                        },
+                        new
+                        {
+                            Id = new Guid("20000000-eeee-eeee-eeee-000000000016"),
+                            BookId = new Guid("66666666-bbbb-bbbb-bbbb-666666666666"),
+                            ImageId = new Guid("11111111-dddd-dddd-dddd-111111111111")
+                        },
+                        new
+                        {
+                            Id = new Guid("20000000-eeee-eeee-eeee-000000000017"),
+                            BookId = new Guid("77777777-bbbb-bbbb-bbbb-777777777777"),
+                            ImageId = new Guid("22222222-dddd-dddd-dddd-222222222222")
+                        },
+                        new
+                        {
+                            Id = new Guid("20000000-eeee-eeee-eeee-000000000018"),
+                            BookId = new Guid("88888888-bbbb-bbbb-bbbb-888888888888"),
+                            ImageId = new Guid("33333333-dddd-dddd-dddd-333333333333")
+                        },
+                        new
+                        {
+                            Id = new Guid("20000000-eeee-eeee-eeee-000000000019"),
+                            BookId = new Guid("99999999-bbbb-bbbb-bbbb-999999999999"),
+                            ImageId = new Guid("44444444-dddd-dddd-dddd-444444444444")
+                        },
+                        new
+                        {
+                            Id = new Guid("20000000-eeee-eeee-eeee-000000000020"),
+                            BookId = new Guid("aaaaaaaa-bbbb-bbbb-bbbb-aaaaaaaaaaaa"),
+                            ImageId = new Guid("55555555-dddd-dddd-dddd-555555555555")
+                        },
+                        new
+                        {
+                            Id = new Guid("20000000-eeee-eeee-eeee-000000000021"),
+                            BookId = new Guid("11111111-bbbb-bbbb-bbbb-111111111111"),
+                            ImageId = new Guid("66666666-dddd-dddd-dddd-666666666666")
+                        },
+                        new
+                        {
+                            Id = new Guid("20000000-eeee-eeee-eeee-000000000022"),
+                            BookId = new Guid("22222222-bbbb-bbbb-bbbb-222222222222"),
+                            ImageId = new Guid("77777777-dddd-dddd-dddd-777777777777")
+                        },
+                        new
+                        {
+                            Id = new Guid("20000000-eeee-eeee-eeee-000000000023"),
+                            BookId = new Guid("33333333-bbbb-bbbb-bbbb-333333333333"),
+                            ImageId = new Guid("88888888-dddd-dddd-dddd-888888888888")
+                        },
+                        new
+                        {
+                            Id = new Guid("20000000-eeee-eeee-eeee-000000000024"),
+                            BookId = new Guid("44444444-bbbb-bbbb-bbbb-444444444444"),
+                            ImageId = new Guid("99999999-dddd-dddd-dddd-999999999999")
+                        },
+                        new
+                        {
+                            Id = new Guid("20000000-eeee-eeee-eeee-000000000025"),
+                            BookId = new Guid("55555555-bbbb-bbbb-bbbb-555555555555"),
+                            ImageId = new Guid("aaaaaaaa-dddd-dddd-dddd-aaaaaaaaaaaa")
+                        });
                 });
 
             modelBuilder.Entity("Pustok.Models.BookTags", b =>
@@ -141,6 +472,86 @@ namespace Pustok.Migrations
                         .IsUnique();
 
                     b.ToTable("BookTags", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("10000000-eeee-eeee-eeee-000000000001"),
+                            BookId = new Guid("11111111-bbbb-bbbb-bbbb-111111111111"),
+                            TagId = new Guid("11111111-aaaa-aaaa-aaaa-111111111111")
+                        },
+                        new
+                        {
+                            Id = new Guid("10000000-eeee-eeee-eeee-000000000002"),
+                            BookId = new Guid("11111111-bbbb-bbbb-bbbb-111111111111"),
+                            TagId = new Guid("44444444-aaaa-aaaa-aaaa-444444444444")
+                        },
+                        new
+                        {
+                            Id = new Guid("10000000-eeee-eeee-eeee-000000000003"),
+                            BookId = new Guid("22222222-bbbb-bbbb-bbbb-222222222222"),
+                            TagId = new Guid("22222222-aaaa-aaaa-aaaa-222222222222")
+                        },
+                        new
+                        {
+                            Id = new Guid("10000000-eeee-eeee-eeee-000000000004"),
+                            BookId = new Guid("33333333-bbbb-bbbb-bbbb-333333333333"),
+                            TagId = new Guid("22222222-aaaa-aaaa-aaaa-222222222222")
+                        },
+                        new
+                        {
+                            Id = new Guid("10000000-eeee-eeee-eeee-000000000005"),
+                            BookId = new Guid("33333333-bbbb-bbbb-bbbb-333333333333"),
+                            TagId = new Guid("44444444-aaaa-aaaa-aaaa-444444444444")
+                        },
+                        new
+                        {
+                            Id = new Guid("10000000-eeee-eeee-eeee-000000000006"),
+                            BookId = new Guid("44444444-bbbb-bbbb-bbbb-444444444444"),
+                            TagId = new Guid("22222222-aaaa-aaaa-aaaa-222222222222")
+                        },
+                        new
+                        {
+                            Id = new Guid("10000000-eeee-eeee-eeee-000000000007"),
+                            BookId = new Guid("55555555-bbbb-bbbb-bbbb-555555555555"),
+                            TagId = new Guid("33333333-aaaa-aaaa-aaaa-333333333333")
+                        },
+                        new
+                        {
+                            Id = new Guid("10000000-eeee-eeee-eeee-000000000008"),
+                            BookId = new Guid("55555555-bbbb-bbbb-bbbb-555555555555"),
+                            TagId = new Guid("66666666-aaaa-aaaa-aaaa-666666666666")
+                        },
+                        new
+                        {
+                            Id = new Guid("10000000-eeee-eeee-eeee-000000000009"),
+                            BookId = new Guid("66666666-bbbb-bbbb-bbbb-666666666666"),
+                            TagId = new Guid("33333333-aaaa-aaaa-aaaa-333333333333")
+                        },
+                        new
+                        {
+                            Id = new Guid("10000000-eeee-eeee-eeee-000000000010"),
+                            BookId = new Guid("77777777-bbbb-bbbb-bbbb-777777777777"),
+                            TagId = new Guid("55555555-aaaa-aaaa-aaaa-555555555555")
+                        },
+                        new
+                        {
+                            Id = new Guid("10000000-eeee-eeee-eeee-000000000011"),
+                            BookId = new Guid("88888888-bbbb-bbbb-bbbb-888888888888"),
+                            TagId = new Guid("77777777-aaaa-aaaa-aaaa-777777777777")
+                        },
+                        new
+                        {
+                            Id = new Guid("10000000-eeee-eeee-eeee-000000000012"),
+                            BookId = new Guid("99999999-bbbb-bbbb-bbbb-999999999999"),
+                            TagId = new Guid("22222222-aaaa-aaaa-aaaa-222222222222")
+                        },
+                        new
+                        {
+                            Id = new Guid("10000000-eeee-eeee-eeee-000000000013"),
+                            BookId = new Guid("aaaaaaaa-bbbb-bbbb-bbbb-aaaaaaaaaaaa"),
+                            TagId = new Guid("77777777-aaaa-aaaa-aaaa-777777777777")
+                        });
                 });
 
             modelBuilder.Entity("Pustok.Models.Image", b =>
@@ -157,6 +568,133 @@ namespace Pustok.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Images", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("11111111-cccc-cccc-cccc-111111111111"),
+                            ImageUrl = "/image/products/product-1.jpg"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-cccc-cccc-cccc-222222222222"),
+                            ImageUrl = "/image/products/product-2.jpg"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-cccc-cccc-cccc-333333333333"),
+                            ImageUrl = "/image/products/product-3.jpg"
+                        },
+                        new
+                        {
+                            Id = new Guid("44444444-cccc-cccc-cccc-444444444444"),
+                            ImageUrl = "/image/products/product-4.jpg"
+                        },
+                        new
+                        {
+                            Id = new Guid("55555555-cccc-cccc-cccc-555555555555"),
+                            ImageUrl = "/image/products/product-5.jpg"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-cccc-cccc-cccc-666666666666"),
+                            ImageUrl = "/image/products/product-6.jpg"
+                        },
+                        new
+                        {
+                            Id = new Guid("77777777-cccc-cccc-cccc-777777777777"),
+                            ImageUrl = "/image/products/product-7.jpg"
+                        },
+                        new
+                        {
+                            Id = new Guid("88888888-cccc-cccc-cccc-888888888888"),
+                            ImageUrl = "/image/products/product-8.jpg"
+                        },
+                        new
+                        {
+                            Id = new Guid("99999999-cccc-cccc-cccc-999999999999"),
+                            ImageUrl = "/image/products/product-9.jpg"
+                        },
+                        new
+                        {
+                            Id = new Guid("aaaaaaaa-cccc-cccc-cccc-aaaaaaaaaaaa"),
+                            ImageUrl = "/image/products/product-10.jpg"
+                        },
+                        new
+                        {
+                            Id = new Guid("bbbbbbbb-cccc-cccc-cccc-bbbbbbbbbbbb"),
+                            ImageUrl = "/image/products/product-11.jpg"
+                        },
+                        new
+                        {
+                            Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccccc"),
+                            ImageUrl = "/image/products/product-12.jpg"
+                        },
+                        new
+                        {
+                            Id = new Guid("dddddddd-cccc-cccc-cccc-dddddddddddd"),
+                            ImageUrl = "/image/products/product-13.jpg"
+                        },
+                        new
+                        {
+                            Id = new Guid("eeeeeeee-cccc-cccc-cccc-eeeeeeeeeeee"),
+                            ImageUrl = "/image/products/product-details-1.jpg"
+                        },
+                        new
+                        {
+                            Id = new Guid("ffffffff-cccc-cccc-cccc-ffffffffffff"),
+                            ImageUrl = "/image/products/product-details-2.jpg"
+                        },
+                        new
+                        {
+                            Id = new Guid("11111111-dddd-dddd-dddd-111111111111"),
+                            ImageUrl = "/image/products/product-details-3.jpg"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-dddd-dddd-dddd-222222222222"),
+                            ImageUrl = "/image/products/product-details-4.jpg"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-dddd-dddd-dddd-333333333333"),
+                            ImageUrl = "/image/products/product-details-5.jpg"
+                        },
+                        new
+                        {
+                            Id = new Guid("44444444-dddd-dddd-dddd-444444444444"),
+                            ImageUrl = "/image/products/cart-product-1.jpg"
+                        },
+                        new
+                        {
+                            Id = new Guid("55555555-dddd-dddd-dddd-555555555555"),
+                            ImageUrl = "/image/products/product-1.jpg"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-dddd-dddd-dddd-666666666666"),
+                            ImageUrl = "/image/products/product-2.jpg"
+                        },
+                        new
+                        {
+                            Id = new Guid("77777777-dddd-dddd-dddd-777777777777"),
+                            ImageUrl = "/image/products/product-3.jpg"
+                        },
+                        new
+                        {
+                            Id = new Guid("88888888-dddd-dddd-dddd-888888888888"),
+                            ImageUrl = "/image/products/product-4.jpg"
+                        },
+                        new
+                        {
+                            Id = new Guid("99999999-dddd-dddd-dddd-999999999999"),
+                            ImageUrl = "/image/products/product-5.jpg"
+                        },
+                        new
+                        {
+                            Id = new Guid("aaaaaaaa-dddd-dddd-dddd-aaaaaaaaaaaa"),
+                            ImageUrl = "/image/products/product-6.jpg"
+                        });
                 });
 
             modelBuilder.Entity("Pustok.Models.Tag", b =>
@@ -176,6 +714,43 @@ namespace Pustok.Migrations
                         .IsUnique();
 
                     b.ToTable("Tags", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("11111111-aaaa-aaaa-aaaa-111111111111"),
+                            Name = "Fiction"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-aaaa-aaaa-aaaa-222222222222"),
+                            Name = "Science Fiction"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-aaaa-aaaa-aaaa-333333333333"),
+                            Name = "Fantasy"
+                        },
+                        new
+                        {
+                            Id = new Guid("44444444-aaaa-aaaa-aaaa-444444444444"),
+                            Name = "Classic"
+                        },
+                        new
+                        {
+                            Id = new Guid("55555555-aaaa-aaaa-aaaa-555555555555"),
+                            Name = "Short Stories"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-aaaa-aaaa-aaaa-666666666666"),
+                            Name = "Horror"
+                        },
+                        new
+                        {
+                            Id = new Guid("77777777-aaaa-aaaa-aaaa-777777777777"),
+                            Name = "Writing"
+                        });
                 });
 
             modelBuilder.Entity("Pustok.Models.Book", b =>
