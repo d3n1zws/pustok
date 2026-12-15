@@ -1,0 +1,39 @@
+@model Author
+
+@{
+	ViewData["Title"] = "Delete Author";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+	<h1 class="h3 mb-0 text-gray-800">Delete Author</h1>
+	<a asp-area="Manage" asp-controller="Author" asp-action="Index" class="btn btn-secondary btn-sm shadow-sm">
+		<i class="fas fa-arrow-left fa-sm text-white-50"></i> Back to Authors
+	</a>
+</div>
+
+<div class="card shadow mb-4">
+	<div class="card-header py-3">
+		<h6 class="m-0 font-weight-bold text-danger">Confirm Delete</h6>
+	</div>
+	<div class="card-body">
+		<p>Are you sure you want to delete author <strong>@Model.Name</strong>?</p>
+
+		@if (Model.Books.Count > 0)
+		{
+			<div class="alert alert-warning">
+				This author cannot be deleted because they have @Model.Books.Count book(s).
+			</div>
+			<a asp-area="Manage" asp-controller="Author" asp-action="Index" class="btn btn-light">Back to Authors</a>
+		}
+		else
+		{
+			<form asp-area="Manage" asp-controller="Author" asp-action="Delete" method="post">
+				<input type="hidden" asp-for="Id" />
+				<button type="submit" class="btn btn-danger">
+					<i class="fas fa-trash"></i> Delete Author
+				</button>
+				<a asp-area="Manage" asp-controller="Author" asp-action="Index" class="btn btn-light">Cancel</a>
+			</form>
+		}
+	</div>
+</div>

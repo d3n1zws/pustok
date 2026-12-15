@@ -1,0 +1,41 @@
+@model Author
+
+@{
+	ViewData["Title"] = "Author Details";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+	<h1 class="h3 mb-0 text-gray-800">Author Details</h1>
+	<a asp-area="Manage" asp-controller="Author" asp-action="Index" class="btn btn-secondary btn-sm shadow-sm">
+		<i class="fas fa-arrow-left fa-sm text-white-50"></i> Back to Authors
+	</a>
+</div>
+
+<div class="card shadow mb-4">
+	<div class="card-header py-3">
+		<h6 class="m-0 font-weight-bold text-primary">@Model.Name</h6>
+	</div>
+	<div class="card-body">
+		<dl class="row">
+			<dt class="col-sm-3">Author</dt>
+			<dd class="col-sm-9">@Model.Name</dd>
+			<dt class="col-sm-3">Book Count</dt>
+			<dd class="col-sm-9">@Model.Books.Count</dd>
+		</dl>
+
+		@if (Model.Books.Count > 0)
+		{
+			<h6 class="font-weight-bold text-primary mt-4">Books</h6>
+			<ul class="list-group">
+				@foreach (var book in Model.Books.OrderBy(book => book.Name))
+				{
+					<li class="list-group-item">@book.Name</li>
+				}
+			</ul>
+		}
+		else
+		{
+			<p class="text-muted mt-4 mb-0">This author has no books.</p>
+		}
+	</div>
+</div>

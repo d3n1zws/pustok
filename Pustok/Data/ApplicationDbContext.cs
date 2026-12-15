@@ -11,6 +11,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<Image> Images => Set<Image>();
     public DbSet<BookTags> BookTags => Set<BookTags>();
     public DbSet<BookImage> BookImages => Set<BookImage>();
+    public DbSet<Slider> Sliders => Set<Slider>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

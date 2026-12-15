@@ -1,0 +1,39 @@
+@model Pustok.Areas.Manage.Dtos.AuthorDto.AuthorUpdateDto
+
+@{
+	ViewData["Title"] = "Update Author";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+	<h1 class="h3 mb-0 text-gray-800">Update Author</h1>
+	<a asp-area="Manage" asp-controller="Author" asp-action="Index" class="btn btn-secondary btn-sm shadow-sm">
+		<i class="fas fa-arrow-left fa-sm text-white-50"></i> Back to Authors
+	</a>
+</div>
+
+<div class="card shadow mb-4">
+	<div class="card-header py-3">
+		<h6 class="m-0 font-weight-bold text-primary">Author Details</h6>
+	</div>
+	<div class="card-body">
+		<form asp-area="Manage" asp-controller="Author" asp-action="Update" method="post">
+			<input asp-for="Id" type="hidden" />
+			<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+			<div class="form-group">
+				<label asp-for="Name"></label>
+				<input asp-for="Name" class="form-control" />
+				<span asp-validation-for="Name" class="text-danger"></span>
+			</div>
+
+			<button type="submit" class="btn btn-primary">
+				<i class="fas fa-save"></i> Save Changes
+			</button>
+			<a asp-area="Manage" asp-controller="Author" asp-action="Index" class="btn btn-light">Cancel</a>
+		</form>
+	</div>
+</div>
+
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}

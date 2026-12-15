@@ -13,6 +13,11 @@ namespace Pustok.Controllers
         {
             HomeVm homeVm = new HomeVm
             {
+                Sliders = dbContext.Sliders
+                .AsNoTracking()
+                .OrderBy(slider => slider.Order)
+                .ToList(),
+
                 FeaturedBooks = dbContext.Books
                 .Include(x => x.Author)
                 .Include(x => x.BookImages)
