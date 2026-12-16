@@ -1,0 +1,69 @@
+@model Pustok.Areas.Manage.Dtos.SliderDto.SliderCreateDto
+
+@{
+	ViewData["Title"] = "Create Slider";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+	<h1 class="h3 mb-0 text-gray-800">Create Slider</h1>
+	<a asp-area="Manage" asp-controller="Slider" asp-action="Index" class="btn btn-secondary btn-sm shadow-sm">
+		<i class="fas fa-arrow-left fa-sm text-white-50"></i> Back to Sliders
+	</a>
+</div>
+
+<div class="card shadow mb-4">
+	<div class="card-header py-3">
+		<h6 class="m-0 font-weight-bold text-primary">Slider Details</h6>
+	</div>
+	<div class="card-body">
+		<form asp-area="Manage" asp-controller="Slider" asp-action="Create" method="post" enctype="multipart/form-data">
+			<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+			<div class="form-group">
+				<label asp-for="SliderImage"></label>
+				<input asp-for="SliderImage" type="file" class="form-control-file" accept="image/jpeg,image/png,image/gif,image/webp" />
+				<small class="form-text text-muted">Only JPG, JPEG, PNG, GIF, or WEBP images up to 2 MB are allowed.</small>
+				<span asp-validation-for="SliderImage" class="text-danger d-block"></span>
+			</div>
+
+			<div class="form-group">
+				<label asp-for="Title"></label>
+				<input asp-for="Title" class="form-control" />
+				<span asp-validation-for="Title" class="text-danger"></span>
+			</div>
+
+			<div class="form-group">
+				<label asp-for="Description"></label>
+				<textarea asp-for="Description" class="form-control" rows="3"></textarea>
+				<span asp-validation-for="Description" class="text-danger"></span>
+			</div>
+
+			<div class="form-group">
+				<label asp-for="ButtonUrl"></label>
+				<input asp-for="ButtonUrl" class="form-control" placeholder="shop-grid.html" />
+				<span asp-validation-for="ButtonUrl" class="text-danger"></span>
+			</div>
+
+			<div class="form-group">
+				<label asp-for="ButtonText"></label>
+				<input asp-for="ButtonText" class="form-control" />
+				<span asp-validation-for="ButtonText" class="text-danger"></span>
+			</div>
+
+			<div class="form-group">
+				<label asp-for="Order"></label>
+				<input asp-for="Order" type="number" class="form-control" min="0" />
+				<span asp-validation-for="Order" class="text-danger"></span>
+			</div>
+
+			<button type="submit" class="btn btn-primary">
+				<i class="fas fa-save"></i> Save Slider
+			</button>
+			<a asp-area="Manage" asp-controller="Slider" asp-action="Index" class="btn btn-light">Cancel</a>
+		</form>
+	</div>
+</div>
+
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}

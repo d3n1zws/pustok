@@ -1,0 +1,42 @@
+@model Pustok.Models.Slider
+
+@{
+	ViewData["Title"] = "Slider Detail";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+	<h1 class="h3 mb-0 text-gray-800">Slider Detail</h1>
+	<a asp-area="Manage" asp-controller="Slider" asp-action="Index" class="btn btn-secondary btn-sm shadow-sm">
+		<i class="fas fa-arrow-left fa-sm text-white-50"></i> Back to Sliders
+	</a>
+</div>
+
+<div class="card shadow mb-4">
+	<div class="card-header py-3">
+		<h6 class="m-0 font-weight-bold text-primary">@Model.Title</h6>
+	</div>
+	<div class="card-body">
+		<div class="row">
+			<div class="col-md-5 mb-3">
+				<img src="@Model.SliderImage" alt="@Model.Title" class="img-fluid rounded" />
+			</div>
+			<div class="col-md-7">
+				<dl class="row">
+					<dt class="col-sm-4">Title</dt>
+					<dd class="col-sm-8">@Model.Title</dd>
+					<dt class="col-sm-4">Description</dt>
+					<dd class="col-sm-8">@Model.Description</dd>
+					<dt class="col-sm-4">Button text</dt>
+					<dd class="col-sm-8">@Model.ButtonText</dd>
+					<dt class="col-sm-4">Button URL</dt>
+					<dd class="col-sm-8">@Model.ButtonUrl</dd>
+					<dt class="col-sm-4">Order</dt>
+					<dd class="col-sm-8">@Model.Order</dd>
+				</dl>
+				<a asp-area="Manage" asp-controller="Slider" asp-action="Update" asp-route-id="@Model.Id" class="btn btn-warning">
+					<i class="fas fa-edit"></i> Update
+				</a>
+			</div>
+		</div>
+	</div>
+</div>

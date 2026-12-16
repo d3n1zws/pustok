@@ -1,0 +1,41 @@
+@model Pustok.Models.Slider
+
+@{
+	ViewData["Title"] = "Delete Slider";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+	<h1 class="h3 mb-0 text-gray-800">Delete Slider</h1>
+	<a asp-area="Manage" asp-controller="Slider" asp-action="Index" class="btn btn-secondary btn-sm shadow-sm">
+		<i class="fas fa-arrow-left fa-sm text-white-50"></i> Back to Sliders
+	</a>
+</div>
+
+<div class="card shadow mb-4">
+	<div class="card-header py-3">
+		<h6 class="m-0 font-weight-bold text-danger">Confirm deletion</h6>
+	</div>
+	<div class="card-body">
+		<div class="row align-items-center">
+			<div class="col-md-4 mb-3">
+				<img src="@Model.SliderImage" alt="@Model.Title" class="img-fluid rounded" />
+			</div>
+			<div class="col-md-8">
+				<p>Are you sure you want to delete <strong>@Model.Title</strong>?</p>
+				<dl class="row">
+					<dt class="col-sm-4">Description</dt>
+					<dd class="col-sm-8">@Model.Description</dd>
+					<dt class="col-sm-4">Order</dt>
+					<dd class="col-sm-8">@Model.Order</dd>
+				</dl>
+				<form asp-area="Manage" asp-controller="Slider" asp-action="Delete" method="post">
+					<input type="hidden" asp-for="Id" />
+					<button type="submit" class="btn btn-danger">
+						<i class="fas fa-trash"></i> Delete
+					</button>
+					<a asp-area="Manage" asp-controller="Slider" asp-action="Index" class="btn btn-light">Cancel</a>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>

@@ -1,0 +1,95 @@
+﻿@model List<Book>
+
+@{
+    ViewData["Title"] = "Books";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Books</h1>
+</div>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Book List</h6>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered" width="100%" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Image</th>
+                        <th>Name</th>
+                        <th>Code</th>
+                        <th>Author</th>
+                        <th>Price</th>
+                        <th>Discount</th>
+                        <th>Stock</th>
+                        <th>Tags</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="10" class="text-center">No books found.</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        var index = 1;
+                        foreach (var book in Model)
+                        {
+                            <tr>
+                                <td>@index</td>
+                                <td>
+                                    <img src="@book.MainImageUrl" alt="@book.Name"
+                                         style="width: 70px; height: 90px; object-fit: cover;" />
+                                </td>
+                                <td>@book.Name</td>
+                                <td>@book.Code</td>
+                                <td>@book.Author?.Name</td>
+                                <td>@book.Price.ToString("0.00")</td>
+                                <td>@book.DiscountPercent.ToString("0.##")%</td>
+                                <td>
+                                    @if (book.InStock)
+                                    {
+                                        <span class="badge badge-success">In stock</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-danger">Out of stock</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (book.BookTags.Count == 0)
+                                    {
+                                        <span class="text-muted">—</span>
+                                    }
+                                    else
+                                    {
+                                        @string.Join(", ", book.BookTags
+                                            .Where(bookTag => bookTag.Tag != null)
+                                            .Select(bookTag => bookTag.Tag.Name))
+                                    }
+                                </td>
+                                <td>
+                                    @if (book.InFeatured)
+                                    {
+                                        <span class="badge badge-primary mr-1">Featured</span>
+                                    }
+                                    @if (book.IsNew)
+                                    {
+                                        <span class="badge badge-info">New</span>
+                                    }
+                                </td>
+                            </tr>
+                            index++;
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
