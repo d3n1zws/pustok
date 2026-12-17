@@ -1,0 +1,24 @@
+@model Pustok.Areas.Manage.Dtos.BookDto.BookUpdateDto
+@using Pustok.Models
+
+@{
+	ViewData["Title"] = "Update Book";
+	var authors = ViewBag.Authors as List<Author> ?? [];
+	var tags = ViewBag.Tags as List<Tag> ?? [];
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4"><h1 class="h3 mb-0 text-gray-800">Update Book</h1><a asp-area="Manage" asp-controller="Book" asp-action="Index" class="btn btn-secondary btn-sm shadow-sm"><i class="fas fa-arrow-left fa-sm text-white-50"></i> Back to Books</a></div>
+<div class="card shadow mb-4"><div class="card-header py-3"><h6 class="m-0 font-weight-bold text-primary">Book Details</h6></div><div class="card-body">
+<form asp-area="Manage" asp-controller="Book" asp-action="Update" method="post" enctype="multipart/form-data">
+<input asp-for="Id" type="hidden" /><div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+<div class="form-group"><label asp-for="Name"></label><input asp-for="Name" class="form-control" /><span asp-validation-for="Name" class="text-danger"></span></div>
+<div class="form-group"><label asp-for="Description"></label><textarea asp-for="Description" class="form-control" rows="4"></textarea><span asp-validation-for="Description" class="text-danger"></span></div>
+<div class="form-row"><div class="form-group col-md-6"><label asp-for="Code"></label><input asp-for="Code" class="form-control" /><span asp-validation-for="Code" class="text-danger"></span></div><div class="form-group col-md-6"><label asp-for="AuthorId">Author</label><select asp-for="AuthorId" class="form-control"><option value="">Select author</option>@foreach (var author in authors) { <option value="@author.Id">@author.Name</option> }</select><span asp-validation-for="AuthorId" class="text-danger"></span></div></div>
+<div class="form-row"><div class="form-group col-md-6"><label asp-for="Price"></label><input asp-for="Price" class="form-control" step="0.01" /><span asp-validation-for="Price" class="text-danger"></span></div><div class="form-group col-md-6"><label asp-for="DiscountPercent"></label><input asp-for="DiscountPercent" class="form-control" step="0.01" /><span asp-validation-for="DiscountPercent" class="text-danger"></span></div></div>
+<div class="form-row"><div class="form-group col-md-6"><label>Current main image</label><img src="@Model.CurrentMainImageUrl" alt="Current main image" class="img-thumbnail d-block mb-2" style="width: 120px; height: 150px; object-fit: cover;" /><label asp-for="MainImage">Replace main image</label><input asp-for="MainImage" type="file" class="form-control-file" accept="image/jpeg,image/png,image/gif,image/webp" /><small class="form-text text-muted">Leave empty to keep the current image. Maximum size: 2 MB.</small><span asp-validation-for="MainImage" class="text-danger d-block"></span></div><div class="form-group col-md-6"><label>Current hover image</label><img src="@Model.CurrentHoverImageUrl" alt="Current hover image" class="img-thumbnail d-block mb-2" style="width: 120px; height: 150px; object-fit: cover;" /><label asp-for="HoverImage">Replace hover image</label><input asp-for="HoverImage" type="file" class="form-control-file" accept="image/jpeg,image/png,image/gif,image/webp" /><small class="form-text text-muted">Leave empty to keep the current image. Maximum size: 2 MB.</small><span asp-validation-for="HoverImage" class="text-danger d-block"></span></div></div>
+<div class="form-group"><label asp-for="AdditionalImages">Replace additional images</label><input asp-for="AdditionalImages" type="file" class="form-control-file" accept="image/jpeg,image/png,image/gif,image/webp" multiple /><small class="form-text text-muted">Leave empty to keep current additional images. If files are selected, they replace the existing additional images.</small><span asp-validation-for="AdditionalImages" class="text-danger d-block"></span></div>
+<div class="form-group"><label asp-for="TagIds">Tags</label><select asp-for="TagIds" class="form-control" multiple>@foreach (var tag in tags) { <option value="@tag.Id">@tag.Name</option> }</select><span asp-validation-for="TagIds" class="text-danger"></span><small class="form-text text-muted">Hold Ctrl to select multiple tags.</small></div>
+<div class="form-group"><div class="form-check"><input asp-for="InStock" class="form-check-input" /><label asp-for="InStock" class="form-check-label"></label></div><div class="form-check"><input asp-for="InFeatured" class="form-check-input" /><label asp-for="InFeatured" class="form-check-label"></label></div><div class="form-check"><input asp-for="IsNew" class="form-check-input" /><label asp-for="IsNew" class="form-check-label"></label></div></div>
+<button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Changes</button> <a asp-area="Manage" asp-controller="Book" asp-action="Index" class="btn btn-light">Cancel</a>
+</form></div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,0 +1,8 @@
+@model Book
+
+@{
+	ViewData["Title"] = "Book Detail";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4"><h1 class="h3 mb-0 text-gray-800">Book Detail</h1><a asp-area="Manage" asp-controller="Book" asp-action="Index" class="btn btn-secondary btn-sm shadow-sm"><i class="fas fa-arrow-left fa-sm text-white-50"></i> Back to Books</a></div>
+<div class="card shadow mb-4"><div class="card-header py-3"><h6 class="m-0 font-weight-bold text-primary">@Model.Name</h6></div><div class="card-body"><div class="row"><div class="col-md-4"><img src="@Model.MainImageUrl" alt="@Model.Name" class="img-fluid rounded mb-3" /><img src="@Model.HoverImageUrl" alt="@Model.Name" class="img-fluid rounded" /></div><div class="col-md-8"><dl class="row"><dt class="col-sm-4">Name</dt><dd class="col-sm-8">@Model.Name</dd><dt class="col-sm-4">Code</dt><dd class="col-sm-8">@Model.Code</dd><dt class="col-sm-4">Author</dt><dd class="col-sm-8">@Model.Author?.Name</dd><dt class="col-sm-4">Description</dt><dd class="col-sm-8">@Model.Description</dd><dt class="col-sm-4">Price</dt><dd class="col-sm-8">@Model.Price.ToString("0.00")</dd><dt class="col-sm-4">Discount</dt><dd class="col-sm-8">@Model.DiscountPercent.ToString("0.##")%</dd><dt class="col-sm-4">Stock</dt><dd class="col-sm-8">@(Model.InStock ? "In stock" : "Out of stock")</dd><dt class="col-sm-4">Tags</dt><dd class="col-sm-8">@(Model.BookTags.Count == 0 ? "—" : string.Join(", ", Model.BookTags.Select(bookTag => bookTag.Tag.Name)))</dd></dl><a asp-area="Manage" asp-controller="Book" asp-action="Update" asp-route-id="@Model.Id" class="btn btn-warning"><i class="fas fa-edit"></i> Update</a></div></div></div></div>
