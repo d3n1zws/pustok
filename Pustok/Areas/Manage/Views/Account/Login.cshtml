@@ -1,5 +1,62 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model Pustok.Areas.Manage.ViewModels.LoginVm
+
 @{
+    Layout = null;
+    ViewData["Title"] = "Admin Login";
 }
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link href="~/manage/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" />
+    <link href="~/manage/css/sb-admin-2.min.css" rel="stylesheet" />
+</head>
+<body class="bg-gradient-primary">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-5 col-lg-6 col-md-8">
+                <div class="card o-hidden border-0 shadow-lg my-5">
+                    <div class="card-body p-0">
+                        <div class="p-5">
+                            <div class="text-center">
+                                <h1 class="h4 text-gray-900 mb-4">Admin Login</h1>
+                            </div>
+                            <form asp-area="Manage" asp-controller="Account" asp-action="Login" method="post" class="user">
+                                <input type="hidden" name="returnUrl" value="@Context.Request.Query["returnUrl"]" />
+                                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                                @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+                                {
+                                    <div class="alert alert-danger">@Model.ErrorMessage</div>
+                                }
+                                <div class="form-group">
+                                    <label asp-for="LoginDto.Email"></label>
+                                    <input asp-for="LoginDto.Email" class="form-control form-control-user" placeholder="Email address" autocomplete="username" />
+                                    <span asp-validation-for="LoginDto.Email" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label asp-for="LoginDto.Password"></label>
+                                    <input asp-for="LoginDto.Password" class="form-control form-control-user" placeholder="Password" autocomplete="current-password" />
+                                    <span asp-validation-for="LoginDto.Password" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <div class="custom-control custom-checkbox small">
+                                        <input asp-for="LoginDto.RememberMe" class="custom-control-input" />
+                                        <label asp-for="LoginDto.RememberMe" class="custom-control-label">Remember Me</label>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-user btn-block">Login</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="~/manage/vendor/jquery/jquery.min.js"></script>
+    <script src="~/manage/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+</body>
+</html>

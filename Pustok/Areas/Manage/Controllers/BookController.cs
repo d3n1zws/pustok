@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Pustok.Areas.Manage.Dtos.BookDto;
@@ -9,6 +10,7 @@ using Pustok.Models;
 namespace Pustok.Areas.Manage.Controllers;
 
 [Area("Manage")]
+[Authorize]
 public class BookController(ApplicationDbContext context, IWebHostEnvironment environment) : Controller
 {
     private const long MaxImageSize = 2 * 1024 * 1024;

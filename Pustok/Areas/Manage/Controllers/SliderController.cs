@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Pustok.Areas.Manage.Dtos.SliderDto;
 using Pustok.Data;
@@ -7,6 +8,7 @@ using Pustok.Models;
 namespace Pustok.Areas.Manage.Controllers;
 
 [Area("Manage")]
+[Authorize]
 public class SliderController(ApplicationDbContext context, IWebHostEnvironment environment) : Controller
 {
     private const long MaxImageSize = 2 * 1024 * 1024;
