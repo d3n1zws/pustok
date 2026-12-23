@@ -16,6 +16,7 @@ public class ApplicationDbContext(
     public DbSet<BookTags> BookTags => Set<BookTags>();
     public DbSet<BookImage> BookImages => Set<BookImage>();
     public DbSet<Slider> Sliders => Set<Slider>();
+    public DbSet<Settings> Settings => Set<Settings>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

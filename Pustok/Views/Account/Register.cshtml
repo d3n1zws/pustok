@@ -1,32 +1,46 @@
-﻿<main class="page-section inner-page-sec-padding-bottom">
+﻿@using Pustok.ViewModels
+@model UserRegisterVm
+<main class="page-section inner-page-sec-padding-bottom">
 	<div class="container">
 		<div class="row">
 			<div class="col-sm-12 col-md-12 col-xs-12 col-lg-6 mb--30 mb-lg--0">
 				<!-- Login Form s-->
-				<form action="#">
+				<form method="post">
 					<div class="login-form">
 						<h4 class="login-title">New Customer</h4>
 						<p><span class="font-weight-bold">I am a new customer</span></p>
 						<div class="row">
+							<div asp-validation-summary="ModelOnly" class="text-danger"></div>
 							<div class="col-md-12 col-12 mb--15">
-								<label for="email">Full Name</label>
-								<input class="mb-0 form-control" type="text" id="name"
+								<label asp-for="FullName"></label>
+								<input class="mb-0 form-control" asp-for="FullName" type="text" id="name"
 									   placeholder="Enter your full name">
+								<span asp-validation-for="FullName" class="text-danger"></span>
+							</div>
+							<div class="col-md-12 col-12 mb--15">
+								<label asp-for="UserName"></label>
+								<input class="mb-0 form-control" asp-for="UserName" type="text" id="username"
+									   placeholder="Enter your username">
+								<span asp-validation-for="UserName" class="text-danger"></span>
 							</div>
 							<div class="col-12 mb--20">
-								<label for="email">Email</label>
-								<input class="mb-0 form-control" type="email" id="email" placeholder="Enter Your Email Address Here..">
+								<label asp-for="Email">Email</label>
+								<input class="mb-0 form-control" asp-for="Email" type="email" id="email" placeholder="Enter Your Email Address Here..">
+								<span asp-validation-for="Email" class="text-danger"></span>
+							</div>
+
+							<div class="col-lg-6 mb--20">
+								<label asp-for="Password">Password</label>
+								<input class="mb-0 form-control" asp-for="Password" type="password" id="password" placeholder="Enter your password">
+								<span asp-validation-for="Password" class="text-danger"></span>
 							</div>
 							<div class="col-lg-6 mb--20">
-								<label for="password">Password</label>
-								<input class="mb-0 form-control" type="password" id="password" placeholder="Enter your password">
-							</div>
-							<div class="col-lg-6 mb--20">
-								<label for="password">Repeat Password</label>
-								<input class="mb-0 form-control" type="password" id="repeat-password" placeholder="Repeat your password">
+								<label asp-for="RepeatPassword">Repeat Password</label>
+								<input class="mb-0 form-control" asp-for="RepeatPassword" type="password" id="repeat-password" placeholder="Repeat your password">
+								<span asp-validation-for="RepeatPassword" class="text-danger"></span>
 							</div>
 							<div class="col-md-12">
-								<a href="#" class="btn btn-outlined">Register</a>
+								<button type="submit" class="btn btn-outlined">Register</button>
 							</div>
 						</div>
 					</div>
@@ -35,3 +49,6 @@
 		</div>
 	</div>
 </main>
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}

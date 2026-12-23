@@ -899,6 +899,20 @@ namespace Pustok.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Pustok.Models.Settings", b =>
+                {
+                    b.Property<string>("Key")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Value")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Key");
+
+                    b.ToTable("Settings");
+                });
+
             modelBuilder.Entity("Pustok.Models.Slider", b =>
                 {
                     b.Property<Guid>("Id")
