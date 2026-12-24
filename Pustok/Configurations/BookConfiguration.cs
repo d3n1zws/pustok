@@ -49,5 +49,3 @@ public class BookConfiguration : IEntityTypeConfiguration<Book>
     }
 }
 
-
-
