@@ -23,15 +23,21 @@ public class AccountController(
     {
         AppUser admin = new AppUser
         {
-            UserName = "Admiin",
-            Email = "Admiin@example.com",
-            FullName = "Admin Useer"
+            UserName = "Deniz",
+            Email = "Deniz@example.com",
+            FullName = "Deniz Deniz"
         };
-        var result = await userManager.CreateAsync(admin, "Admin123!");
+
+        var result = await userManager.CreateAsync(admin, "Deniz123!");
+
         if (!result.Succeeded)
-        {
             return Json(result.Errors.Select(e => e.Description));
-        }
+
+        var roleResult = await userManager.AddToRoleAsync(admin, "Admin");
+
+        if (!roleResult.Succeeded)
+            return Json(roleResult.Errors.Select(e => e.Description));
+
         return Content("Admin Created");
     }
 
@@ -44,25 +50,31 @@ public class AccountController(
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Login(AdminLoginDto loginDto, string? returnUrl = null)
+    public async Task<IActionResult> Login(LoginVm model, string? returnUrl = null)
     {
-        var user = await userManager.FindByEmailAsync(loginDto.Email);
+        if (!ModelState.IsValid)
+            return View(model);
+
+        var user = await userManager.FindByEmailAsync(model.LoginDto.Email);
 
         if (user == null)
         {
-            ModelState.AddModelError(string.Empty, "User not found.");
+            model.ErrorMessage = "User not found.";
+            return View(model);
+        }
 
-            return View(new LoginVm
-            {
-                LoginDto = loginDto
-            });
+        if (!await userManager.IsInRoleAsync(user, "Admin"))
+        {
+            model.ErrorMessage = "You are not an admin.";
+            return View(model);
         }
 
         var result = await signInManager.PasswordSignInAsync(
             user,
-            loginDto.Password,
-            loginDto.RememberMe,
-            lockoutOnFailure: true);
+            model.LoginDto.Password,
+            model.LoginDto.RememberMe,
+            lockoutOnFailure: true
+        );
 
         if (result.Succeeded)
         {
@@ -72,12 +84,11 @@ public class AccountController(
             return RedirectToAction("Index", "Dashboard", new { area = "Manage" });
         }
 
-        var errorMessage = result.IsLockedOut
+        model.ErrorMessage = result.IsLockedOut
             ? "Your account is locked. Please try again later."
             : "Invalid email or password.";
 
-        ModelState.AddModelError(string.Empty, errorMessage);
-        return View(new LoginVm { LoginDto = loginDto, ErrorMessage = errorMessage });
+        return View(model);
     }
 
     [HttpPost]
